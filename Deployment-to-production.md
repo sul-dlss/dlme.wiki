@@ -14,3 +14,10 @@ Cut a release of the project, which should trigger a build and docker image. Do 
 
 ## Run the migrations on hosts
 Using the guide here: https://github.com/sul-dlss/shared_configs/blob/dlme-dev/remote_db_migrations.md run the migrations on selected hosts.
+
+## Update terraform with new release
+Developers can update dev and stage. Ops needs to run it in prod.
+
+## Reindex again to get new indexing for content.
+
+## Gelato?
