@@ -11,3 +11,6 @@ Reindex the content in the environment
 
 ## Cut a release
 Cut a release of the project, which should trigger a build and docker image. Do this by creating a release in the GitHub UI, using a version number _**without**_ a prefix of `v`.
+
+## Run the migrations on hosts
+Using the guide here: https://github.com/sul-dlss/shared_configs/blob/dlme-dev/remote_db_migrations.md run the migrations on selected hosts.
