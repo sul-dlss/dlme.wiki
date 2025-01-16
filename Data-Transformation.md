@@ -130,8 +130,8 @@ To harvest data locally for the purpose of mapping, you have two options:
 
 From the Airflow directory:
 
-* run: `docker build . -f Dockerfile --tag suldlss/dlme-airflow:latest`
-* run: `docker compose up`
+* run `docker build . -f Dockerfile --tag suldlss/dlme-airflow:latest`
+* run `docker compose up`
 * navigate to `https://localhost:8080/`
 * login username=airflow, password=airflow
 * manually trigger the DAG and look for the data in the `dlme-airflow/working` directory. You can use the csv file for easy exploration but the data will be mapped from the json file.
