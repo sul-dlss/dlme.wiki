@@ -29,13 +29,13 @@ Introduction to what airflow is and how it is being used for DLME
 
 ### Default DAG Display - Tree View
 
-**NOTE:** This is the default display when navigating into a DAG. As a DAG grown in complexity, the task display can become hard to understand in the tree view - though the grid view of dag runs can be helpful when debugging.
+**NOTE:** This is the default display when navigating into a DAG. As a DAG grows in complexity, the task display can become hard to understand in the tree view - though the grid view of DAG runs can be helpful when debugging.
 
 ![DAG Display - Default, Tree View](https://github.com/aaron-collier/documentation/blob/a8be5f3e5fa1a8e09f9feb92d3f93386aebf7bf8/dlme-airflow/images/airflow_dag_tree_view.png)
 
 ### DAG Display - Graph View
 
-This DAG view is generally more appealing and understanding. It displays and updates as a DAG runs, therefore the visual representation of where in the task list a particular dag run is can be very helfpul.
+This DAG view is generally more appealing and understanding. It displays and updates as a DAG runs, therefore the visual representation of where in the task list a particular DAG run is can be very helpful.
 
 Here we see a simple DAG with five (5) tasks:
 
@@ -69,7 +69,7 @@ When displaying a DAG run, hovering over a task will display information about t
 
 Clicking on a task in graph view opens a modal to dive deeper into a task run instance. Most helpful features are:
 
-- Log: Any log output from the individual task instance. This is very helpful as individual task logs not lost in a full DAG or application log.
+- Log: Any log output from the individual task instance. This is very helpful as individual task logs are not lost in a full DAG or application log.
 - Run: Run an individual task.
 
 ![Click on a task in graph view](https://github.com/aaron-collier/documentation/blob/a8be5f3e5fa1a8e09f9feb92d3f93386aebf7bf8/dlme-airflow/images/airflow_tssk_click.png)
@@ -96,7 +96,9 @@ TaskGroups are a very useful tool for complex sets of tasks, as well as generati
 
 ![Complex task group display](https://github.com/aaron-collier/documentation/blob/ef766edaf0e21d060d83968bfd10008820970d04/dlme-airflow/images/airflow_taskgroup_complex.png)
 
-Airflow is used to manage Extract, Transform, and Load (ETL) automation for DLME. It manages the execution and reporting around sequences of tasks called Directed Acyclic Graphs (DAGs), which are sequences of executable tasks, where there are no loops in the sequence. A diagram of a DLME ETL DAGs for one provider will make this clear:
+### Airflow usage in DLME
+
+Airflow is used to manage Extract, Transform, and Load (ETL) automation for DLME. It manages the execution and reporting around sequences of tasks called DAGs. A diagram of a DLME ETL DAGs for one provider will make this clear:
 
 <img width="1602" alt="Screen Shot 2022-09-23 at 1 52 50 PM" src="https://user-images.githubusercontent.com/37662787/192027897-a6e47f1d-bdae-409f-96b8-76e01eb4a187.png">
 
@@ -109,6 +111,7 @@ The above diagram shows the DAGs for Harvard University, which has two collectio
 * provider_collection_harvest_send_report: sends the above report to a number of pre configured email addresses.
 
 ## Configuring the airflow catalog
+
 DLME currently maintains the following intake drivers:
 * `hathi_trust`: Used for harvesting metadata from Hathi Trust collections.
 * `iiif_json`: Used for harvesting IIIF v2 collections.
