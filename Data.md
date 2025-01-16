@@ -190,6 +190,8 @@ These language keys enable the display of language specific metadata on the web 
 
 ## Quality assurance testing the Traject config
 
+### Surfacing errors in Traject
+
 As you work through your Traject config, transform the collection with the `-w` flag so that any errors cause the transform to stop:
 
 ```
@@ -203,6 +205,10 @@ docker run --rm -e SKIP_FETCH_DATA=true \
 ```
 
 Once the collection fully transforms without any errors...
+
+### Mapping helper script
+
+### Data mapping report
 
 ### Manually review the data in the review environment
 
