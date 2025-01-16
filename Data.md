@@ -208,7 +208,7 @@ Once the collection fully transforms without any errors...
 
 ### `bin/validate-traject`
 
-There is a utility for ensuring all fields in the source data get mapped in the Traject config and checking that the fields called in the Traject config actually exist in the source data.
+There is a utility for ensuring all fields in the source data get mapped in the Traject config and checking that the fields called in the Traject config actually exist in the source data. From the dlme-airflow directory run:
 
 `uv run bin/validate-traject aub`
 
@@ -230,6 +230,8 @@ Fields mapped in the traject config that are not present in the input data:
 ```
 
 ### Data mapping report
+
+From the dlme-airflow directory:
 
 `uv run bin/report aub travelbooks`
 
