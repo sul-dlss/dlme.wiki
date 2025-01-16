@@ -1,8 +1,7 @@
-There are four DLME environments:
-* production (dlmenetwork.org): Our production environment that users interact with.
-* development (dev.dlmenetwork.org): Used for developing new application features and iterating on data mapping.
-* stage (stage.dlmenetwork.org): This is not for staging features. This is a data staging environment used for staging data for partner review.
-* user acceptance testing (uat.dlmenetwork.org): Used for deploying features for quality assurance.
+There are three DLME environments:
+* [production](https://dlmenetwork.org/library): Our production environment that users interact with.
+* [review](https://dlme-review.stanford.edu/library): Used for developing new application features and iterating on data mapping.
+* [stage](https://dlme-stage.stanford.edu/library): This is not for staging features. This is a data staging environment used for staging data for partner review.
 
 ## Syncing DLME environments
 
