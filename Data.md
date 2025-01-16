@@ -229,6 +229,12 @@ Fields mapped in the traject config that are not present in the input data:
     - description
 ```
 
+### Data mapping report
+
+`uv run bin/report aub travelbooks`
+
+Inspect the mapping report.
+
 ### Manually review the data in the review environment
 
 Once the dlme-airflow and dlme-transform pull requests have been merged and dlme-airflow has been deployed, you can trigger the DAG in the [Airflow dev server](https://dlme-airflow-dev.stanford.edu/home). The index task will cause the data to be indexed in the [review environment](https://dlme-review.stanford.edu/library) where you can manually inspect it.
