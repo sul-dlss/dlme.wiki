@@ -138,4 +138,52 @@ From the Airflow directory:
 
 ## Writing the Traject config file to map the data
 
+The DLME [application profile](https://github.com/sul-dlss/dlme/blob/master/docs/application_profile.md) is the canonical and formal reference for all fields in the DLME data model. This documentation can be used as an authority describing mapping strategies and techniques for specific fields and for linking these to affordances in the web application.
+
+In general, traject configs should be written at the highest level of generalization/abstraction possible. When a data provider has multiple sets of records–e.g. some Arabic manuscripts and some travel books–it is best to write a single config file for both collections, if possible. When this is not possible, the generalizable patterns should be included in a ‘provider_common_config.rb’ file and the patterns specific to each set can be captured in specific configs ‘privider_arabic_manuscripts.rb’ and ‘provider_travel_books.rb’. In this way, duplication of code is avoided as much as possible.
+
+### Field notes
+
+**cho_aat_material** (controlled vocabulary, normalized, translated): This field maps incoming metadata mapped to the ‘cho_medium’ field. Values are mapped to a controlled vocabulary of the Getty Art & Architecture Thesaurus ‘Materials’ facet. Values from the data contributor must be searched for in the [Getty AAT web application](https://www.getty.edu/research/tools/vocabularies/aat/) and the appropriate preferred term is then added to the `getty_att_material_from_contributor.yaml` file and translated into Arabic in the ‘getty_aat_material_ar_from_en.yaml’. DLME should consider contributing the Arabic translations back to the Getty AAT Thesaurus. This field is particularly important for improving discoverability of pre-Islmic objects.
+
+**cho_edm_type** (controlled vocabulary, normalized, translated): The original intent was for this field to capture Europeana types, however, it has not been used in that way. European types are essentially media types; they are useful for machines to determine what can be done with a file but not very useful for end users. Instead we have currently implemented this field as a generic type field. 
+
+**cho_description** As a practice more granular metadata fields that do not have a direct mapping in the DLME application profile are mapped to cho_description and prepended with a contextual description (e.g. manuscripts often have a ‘hand’ field which can be mapped to cho_description and prepended with the string: ‘Hand: ‘).
+
+**cho_has_type** (controlled vocabulary, normalized, translated): This field is implemented as a narrower category of cho_edm_type. It does not use an external controlled vocabulary. Values change over time based on intuitions of what might be useful to end users and what data is available from data contributors. It works fairly well for ‘Text’ but is becoming unwieldy for ‘Object’ and ‘Image’ and is currently not useful for ‘Video’, ‘Dataset’, or ‘Sound’; there simply isn’t enough records to warrant use of narrower categories for these cho_edm_types. 
+
+**cho_is_part_of** This field should always display in the record view in the production site. agg_data_provider_colelction should also always display. Given that these fields will often, but not always, have the same data, cho_is_part_of should not be mapped when the value is effectively the same as that of agg_data_provider_colelction.
+
+**cho_language** (controlled vocabulary, normalized, translated):
+
+**cho_spatial** Minimal effort has been made to normalize spelling, case, and language. No effort has been made to map values to a controlled vocabulary other than that provided in the ‘spatial.yaml’ translation map (which controls spelling, case, and language only; consult this file for examples). The minimal normalization improves performance of the ‘Geographic region’ facet which is used to build browse groups/categories. This field is particularly important for improving discoverability of pre-Islamic objects.
+
+**cho_temporal** Minimal effort has been made to normalize spelling, case, and language. No effort has been made to map values to a controlled vocabulary other than that provided in the ‘temporal.yaml’ translation map (which controls spelling, case, and language only; consult this file for examples). When the cho_temporal value is found in the ‘periodo.yaml’ file (a translation map used to fetch PeriodO uris from PeriodO labels) PeriodO labels are stored in the ‘cho_periodo_period’ field. The minimal normalization improves performance of the ‘Time period’ facet which is used to build browse groups/categories. The PeriodO labels are displayed in the record view in the DLME web application to provide context for end users. This field is particularly important for improving discoverability of pre-Islmic objects.
+
+**cho_title** Since this is a required field, truncated descriptions may be used in cases of records without titles.Highly generic values in the title field should be supplemented with a truncated description, if appropriate, or an identifier.
+
+**cho_type** This is an unmodified type value harvested from the data contributor.
+
+**agg_data_provider_collection**
+
+**agg_data_provider_collection_id**
+
+### High-level normalization strategies
+
+Some fields can be quite complex to normalize. Below are some techniques for dealing with these fields:
+
+Type fields: There are three DLME type fields: `cho_edm_type`, `cho_has_type`, and `cho_type`. Its easiest to map `cho_type` first as this is the raw value from the data contributor. Then map `cho_has_type`, since `cho_edm_type` is derived from `cho_has_type`. Use the `normalize_has_type` macro and the `normalize_edm_type` macro to get values. The `map-check.py` file has a number of functions useful for quality assurance. 
+`python map-check.py report` will allow you to see how many values made it into the each type field.  
+`python map-check.py unique_values` with `cho_edm_type`, `cho_has_type`, or `cho_type` args will allow you to see unique values in the field (there should be an equal number of values in English and Arabic). 
+`python map-check.py type_not_found cho_type` will look in `cho_type` and return any values not found in the translation maps. These values can then be added to the has_type_from_contributor translation map with  `python map-check.py extend_has_types`. The keys will be added with 0 as a placeholder value; the values will need to be updated manually. 
+`python map-check.py check_translation_maps` will make sure all values in the has_type translation maps are fully mapped to cho_edm_type and fully translated into Arabic. `python map-check.py build_controlled_vocabulary` with the `edm_type_ar`, `edm_type_en`, `has_type_ar`, or `has_type_en` flags will fetch all values from the appropriate translation maps and build a controlled vocabulary from those values. This should always be run after making changes to the translation maps and manually inspected for undesirable values. This is a means of avoiding variant spelling and schema drift.
+
+### Language awareness
+
+In order to display multilingual metadata in the DLME web application, fields in the intermediate representation are converted to a hash (with the `convert_to_language_hash` macro), where the key is a language code. When all records that a given config file operates on have metadata in the same language for a given field (or when the partner data has language tags), use the `lang` macro to assign a BCP-47 language code. When the values are mixed language use the `arabic_lang_or_default` or the `hebrew_lang_or_default` where the first parameter is the value you want if Arabic script is found in the field (or Hebrew script for `hebrew_lang_or_default`) and the second parameter is the language tag you want if Arabic script is not found. Depending on the collection, values can be specific e.g. `ar-Arab` or not e.g. `und-Arab` (for an unknown language in Arabic script). Be careful not so assign a more specific value than is warranted. Also look out for multilingual values that need to be split into two separate monolingual values before assigning language codes. All fields (except `cho_date_range_norm`, `cho_date_range_hijri`, `cho_identifier`, `collection`, and `id`) require a language key and transform will fail if one is not provided. 
+
+All BCP-47 language tags used in DLME are part of a [controlled vocabulary](https://github.com/sul-dlss/dlme-transform/blob/00781dca25a215027da7bd6f4717428beae03dc3/config/settings.yml#L19) to prevent mistyping. Any language code used that is not in the controlled vocabulary will raise an error.
+
+These language keys enable the display of language specific metadata on the web application. In the English view, English metadata is displayed first, when available, followed by other metadata in Latin script. In the Arabic view, Arabic metadata is displayed first, when available, followed by other metadata in Arabic script. The sort order is controlled [here](https://github.com/sul-dlss/dlme/blob/4e188b4f51c6c99b7f9a38c71276a90216c3b816/config/settings.yml#L39).
+
 ## Quality assurance testing the Traject config
