@@ -208,7 +208,13 @@ Once the collection fully transforms without any errors...
 
 ### Mapping helper script
 
-### Data mapping report
+### `bin/validate-traject`
+
+There is a utility for ensuring all fields in the source data get mapped in the Traject config and checking that the fields called in the Traject config actually exist in the source data.
+
+`uv run bin/validate-traject aub`
+
+This will a file called `traject-validation.txt`.
 
 ### Manually review the data in the review environment
 
