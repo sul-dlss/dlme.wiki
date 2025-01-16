@@ -45,7 +45,7 @@ Here we see a simple DAG with five (5) tasks:
 - pull_metadata
 - finished_pulling
 
-The graph display makes it clear than `validate_metadata_folder` results in a branch between `clone_metadata` and `pull_metadata` and runs after configure_git. The final task, `finished_pulling` is a `DummyOperator` - a place holder task used for control flow.
+The graph display makes it clear that `validate_metadata_folder` results in a branch between `clone_metadata` and `pull_metadata` and runs after configure_git. The final task, `finished_pulling` is a `DummyOperator` - a place holder task used for control flow.
 
 ![DAG Display - Graph View](https://github.com/aaron-collier/documentation/blob/a8be5f3e5fa1a8e09f9feb92d3f93386aebf7bf8/dlme-airflow/images/airflow_dag_graph_view.png)
 
