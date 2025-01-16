@@ -140,7 +140,7 @@ From the Airflow directory:
 
 From the Airflow directory:
 
-run: `uv run bin/get loc wdl --limit 10 > data.json` change or omit the `--limit` flag as you like.
+run: `uv run bin/get loc wdl --limit 10 > data.json` change or omit the `--limit` flag as you like. There are also `bin/post-harvest` and `bin/filter-data` tasks that will allow you to get the data to the state it needs to be in before being passed to the Traject config.
 
 ## Writing the Traject config file to map the data
 
