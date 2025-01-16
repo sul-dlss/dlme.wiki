@@ -117,3 +117,11 @@ DLME currently maintains the following intake drivers:
 * `oai_xml`: Used for harvesting OAI-PMH collections.
 * `sequential_csv`: Used for harvesting csv files.
 * `xml`: Used for harvesting collections from custom xml APIs.
+
+### Adding a new catalog
+
+To add a new catalog, first add an entry in the [catalog.yaml file](https://github.com/sul-dlss/dlme-airflow/blob/main/catalogs/catalog.yaml), then create a new catalog file (make sure the file name matches the entry in catalog.yaml). Find another catalog entry that uses that same driver to use as a template for filling out the catalog.
+
+## Harvesting data
+
+## Writing the Traject config file to map the data
