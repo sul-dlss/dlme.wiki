@@ -250,6 +250,10 @@ Once the dlme-airflow and dlme-transform pull requests have been merged and dlme
 
 ## Move the data to the production environment
 
+## Keeping data fresh
+
+The airflow DAGs should be scheduled to refresh data at least every three months. The DLME data manager will receive an email when DAG runs complete which contains a mapping report. The report should be reviewed and then the data can be manually inspected in the [review environment](https://dlme-review.stanford.edu/library). If this environment is regularly cleared, it will be easy to see which collections need manual review. If everything looks good, move the data to the production environment.
+
 ## DLME data API
 
 You can get data back from the dlme website. Just add the `.json` after the "catalog" portion of any url:
