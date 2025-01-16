@@ -183,3 +183,9 @@ All BCP-47 language tags used in DLME are part of a [controlled vocabulary](http
 These language keys enable the display of language specific metadata on the web application. In the English view, English metadata is displayed first, when available, followed by other metadata in Latin script. In the Arabic view, Arabic metadata is displayed first, when available, followed by other metadata in Arabic script. The sort order is controlled [here](https://github.com/sul-dlss/dlme/blob/4e188b4f51c6c99b7f9a38c71276a90216c3b816/config/settings.yml#L39).
 
 ## Quality assurance testing the Traject config
+
+## DLME data API
+
+Just add the `.json` after the "catalog" portion of any url:
+
+`https://dlmenetwork.org/library/catalog.json?f%5Bagg_data_provider_collection_id%5D%5B%5D=cambridge-genizah`
