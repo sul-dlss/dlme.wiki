@@ -212,7 +212,7 @@ There is a utility for ensuring all fields in the source data get mapped in the 
 
 `uv run bin/validate-traject aub`
 
-This will a file called `traject-validation.txt` that looks something like the following:
+This will create a file called `traject-validation.txt` that looks something like the following:
 
 ```
 Fields present in the input files that are not mapped:
