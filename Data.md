@@ -165,7 +165,7 @@ In general, traject configs should be written at the highest level of generaliza
 
 **cho_is_part_of** This field should always display in the record view in the production site. agg_data_provider_colelction should also always display. Given that these fields will often, but not always, have the same data, cho_is_part_of should not be mapped when the value is effectively the same as that of agg_data_provider_colelction.
 
-**cho_language** (controlled vocabulary, normalized, translated):
+**cho_language** (controlled vocabulary, normalized, translated): The `normalize_language` handles language normalization by down casing the values and passing them to a series of translation maps.
 
 **cho_spatial** Minimal effort has been made to normalize spelling, case, and language. No effort has been made to map values to a controlled vocabulary other than that provided in the ‘spatial.yaml’ translation map (which controls spelling, case, and language only; consult this file for examples). The minimal normalization improves performance of the ‘Geographic region’ facet which is used to build browse groups/categories. This field is particularly important for improving discoverability of pre-Islamic objects.
 
@@ -175,9 +175,9 @@ In general, traject configs should be written at the highest level of generaliza
 
 **cho_type** This is an unmodified type value harvested from the data contributor.
 
-**agg_data_provider_collection**
+**agg_data_provider_collection** Add the `agg_data_provider_collection_id` as a key in the `agg_collection_from_provider_id` translation map with a human-readable collection name as the value.
 
-**agg_data_provider_collection_id**
+**agg_data_provider_collection_id** This field is usually built from the file path of the collection `to_field 'agg_data_provider_collection_id', path_to_file, split('/'), at_index(-2), dlme_gsub('_', '-'), dlme_prepend('gottingen-')`
 
 ### High-level normalization strategies
 
