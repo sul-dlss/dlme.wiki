@@ -39,7 +39,7 @@ Developers can update dev and stage. Ops needs to run it in prod.
 
 ### Gelato?
 
-## Editing Installing ruby on an amazon ec2 image
+## Installing ruby on an amazon ec2 image
 
 ```
 sudo yum groupinstall "Development Tools"
@@ -50,7 +50,7 @@ sudo alternatives --set ruby /usr/bin/ruby2.4
 
 If you need to install node, use `nvm`: https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/setting-up-node-on-ec2-instance.html
 
-## Editing Amazon Web Services (AWS) connection configuration
+## Amazon Web Services (AWS) connection configuration
 
 In order to perform operations using Amazon Web Services (AWS) hosted containers during local development an AWS connection is required to be configured.
 
