@@ -122,6 +122,8 @@ DLME currently maintains the following intake drivers:
 
 To add a new catalog, first add an entry in the [catalog.yaml file](https://github.com/sul-dlss/dlme-airflow/blob/main/catalogs/catalog.yaml), then create a new catalog file (make sure the file name matches the entry in catalog.yaml). Find another catalog entry that uses that same driver to use as a template for filling out the catalog.
 
+** Warning: The `xml` and `json` drivers are generic drivers, which means the harvest fields have to be explicitly mapped in the catalog. The other drivers are expected to harvest what's there **
+
 ## Harvesting data
 
 To harvest data locally for the purpose of mapping, you have two options:
@@ -190,6 +192,8 @@ These language keys enable the display of language specific metadata on the web 
 
 ## Quality assurance testing the Traject config
 
+This quality assurance workflow starts with the harvested data. It will not surface errors that come about during harvest. You should compare the partner metadata directly with the harvested data to make sure everything was harvested correctly. This is especially important for collections that use the `xml` and `json` drivers. These are generic drivers, which means the harvest fields have to be explicitly mapped in the catalog.
+
 ### Surfacing errors in Traject
 
 As you work through your Traject config, transform the collection with the `-w` flag so that any errors cause the transform to stop:
@@ -245,6 +249,6 @@ Once the dlme-airflow and dlme-transform pull requests have been merged and dlme
 
 ## DLME data API
 
-Just add the `.json` after the "catalog" portion of any url:
+You can get data back from the dlme website. Just add the `.json` after the "catalog" portion of any url:
 
 `https://dlmenetwork.org/library/catalog.json?f%5Bagg_data_provider_collection_id%5D%5B%5D=cambridge-genizah`
