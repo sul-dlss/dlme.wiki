@@ -204,6 +204,12 @@ docker run --rm -e SKIP_FETCH_DATA=true \
 
 Once the collection fully transforms without any errors...
 
+### Manually review the data in the review environment
+
+Once the dlme-airflow and dlme-transform pull requests have been merged and dlme-airflow has been deployed, you can trigger the DAG in the [Airflow dev server](https://dlme-airflow-dev.stanford.edu/home). The index task will cause the data to be indexed in the [review environment](https://dlme-review.stanford.edu/library) where you can manually inspect it.
+
+### Move the data to the production environment
+
 ## DLME data API
 
 Just add the `.json` after the "catalog" portion of any url:
