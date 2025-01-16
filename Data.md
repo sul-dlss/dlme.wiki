@@ -206,8 +206,6 @@ docker run --rm -e SKIP_FETCH_DATA=true \
 
 Once the collection fully transforms without any errors...
 
-### Mapping helper script
-
 ### `bin/validate-traject`
 
 There is a utility for ensuring all fields in the source data get mapped in the Traject config and checking that the fields called in the Traject config actually exist in the source data.
