@@ -136,6 +136,12 @@ From the Airflow directory:
 * login username=airflow, password=airflow
 * manually trigger the DAG and look for the data in the `dlme-airflow/working` directory. You can use the csv file for easy exploration but the data will be mapped from the json file.
 
+### Using `bin/get`
+
+From the Airflow directory:
+
+run: `uv run bin/get loc wdl --limit 10 > data.json` change or omit the `--limit` flag as you like.
+
 ## Writing the Traject config file to map the data
 
 The DLME [application profile](https://github.com/sul-dlss/dlme/blob/master/docs/application_profile.md) is the canonical and formal reference for all fields in the DLME data model. This documentation can be used as an authority describing mapping strategies and techniques for specific fields and for linking these to affordances in the web application.
@@ -183,6 +189,20 @@ All BCP-47 language tags used in DLME are part of a [controlled vocabulary](http
 These language keys enable the display of language specific metadata on the web application. In the English view, English metadata is displayed first, when available, followed by other metadata in Latin script. In the Arabic view, Arabic metadata is displayed first, when available, followed by other metadata in Arabic script. The sort order is controlled [here](https://github.com/sul-dlss/dlme/blob/4e188b4f51c6c99b7f9a38c71276a90216c3b816/config/settings.yml#L39).
 
 ## Quality assurance testing the Traject config
+
+As you work through your Traject config, transform the collection with the `-w` flag so that any errors cause the transform to stop:
+
+```
+docker run --rm -e SKIP_FETCH_DATA=true \
+                -v $(pwd)/.:/opt/traject \
+                -v $(pwd)/../dlme-airflow/working:/opt/airflow/working \
+                -v $(pwd)/output:/opt/traject/output \
+                suldlss/dlme-transform:latest \
+                bodleian \
+                -w
+```
+
+Once the collection fully transforms without any errors...
 
 ## DLME data API
 
