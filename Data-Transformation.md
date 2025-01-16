@@ -110,8 +110,10 @@ The above diagram shows the DAGs for Harvard University, which has two collectio
 
 ## Configuring the airflow catalog
 DLME currently maintains the following intake drivers:
-* `iiif_json`: Used for harvesting IIIF collections. Requires a collection level IIIF manifest.
-* `json`: Used for harvesting collections from custom json APIs. May not work for all APIs.
+* `hathi_trust`: Used for harvesting metadata from Hathi Trust collections.
+* `iiif_json`: Used for harvesting IIIF v2 collections.
+* `iiif_json_v3`: Used for harvesting IIIF v3 collections.
+* `json`: Used for harvesting collections from custom json APIs.
 * `oai_xml`: Used for harvesting OAI-PMH collections.
 * `sequential_csv`: Used for harvesting csv files.
-* `xml`: Used for harvesting collections from custom xml APIs. May not work for all APIs.
+* `xml`: Used for harvesting collections from custom xml APIs.
