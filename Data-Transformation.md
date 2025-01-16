@@ -125,3 +125,5 @@ To add a new catalog, first add an entry in the [catalog.yaml file](https://gith
 ## Harvesting data
 
 ## Writing the Traject config file to map the data
+
+## Quality assurance testing the Traject config
