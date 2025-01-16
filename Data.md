@@ -122,7 +122,7 @@ DLME currently maintains the following intake drivers:
 
 To add a new catalog, first add an entry in the [catalog.yaml file](https://github.com/sul-dlss/dlme-airflow/blob/main/catalogs/catalog.yaml), then create a new catalog file (make sure the file name matches the entry in catalog.yaml). Find another catalog entry that uses that same driver to use as a template for filling out the catalog.
 
-**Warning: The `xml` and `json` drivers are generic drivers, which means the harvest fields have to be explicitly mapped in the catalog. The other drivers are expected to harvest what's there**
+**Warning: The `xml` and `json` drivers are generic drivers, which means the harvest fields have to be explicitly mapped in the catalog. The other drivers are expected to harvest all fields without the need for explicitly adding them in the catalog.**
 
 ## Harvesting data
 
