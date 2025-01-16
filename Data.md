@@ -214,7 +214,22 @@ There is a utility for ensuring all fields in the source data get mapped in the 
 
 `uv run bin/validate-traject aub`
 
-This will a file called `traject-validation.txt`.
+This will a file called `traject-validation.txt` that looks something like the following:
+
+```
+Fields present in the input files that are not mapped:
+    - descriptions
+    - thumbnail
+    - homepage
+    - authors
+    - subjects
+
+Fields mapped in the traject config that are not present in the input data:
+    - creator
+    - source
+    - contributor
+    - description
+```
 
 ### Manually review the data in the review environment
 
