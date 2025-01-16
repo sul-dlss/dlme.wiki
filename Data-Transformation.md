@@ -124,6 +124,18 @@ To add a new catalog, first add an entry in the [catalog.yaml file](https://gith
 
 ## Harvesting data
 
+To harvest data locally for the purpose of mapping, you have two options:
+
+### Spin up Airflow & trigger the DAG
+
+From the Airflow directory:
+
+* run: `docker build . -f Dockerfile --tag suldlss/dlme-airflow:latest`
+* run: `docker compose up`
+* navigate to `https://localhost:8080/`
+* login username=airflow, password=airflow
+* manually trigger the DAG and look for the data in the `dlme-airflow/working` directory. You can use the csv file for easy exploration but the data will be mapped from the json file.
+
 ## Writing the Traject config file to map the data
 
 ## Quality assurance testing the Traject config
