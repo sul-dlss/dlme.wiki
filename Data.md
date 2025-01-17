@@ -244,6 +244,14 @@ From the dlme-airflow directory:
 
 Inspect the mapping report.
 
+### Rubocop style checking
+
+`bundle exec rubocop`
+
+### Rspec tests
+
+`bundle exec rspec`
+
 ### Manually review the data in the review environment
 
 Once the dlme-airflow and dlme-transform pull requests have been merged and dlme-airflow has been deployed, you can trigger the DAG in the [Airflow dev server](https://dlme-airflow-dev.stanford.edu/home). The index task will cause the data to be indexed in the [review environment](https://dlme-review.stanford.edu/library) where you can manually inspect it.
